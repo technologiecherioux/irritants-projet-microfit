@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recherche d'Irritants</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Nunito', sans-serif; }
+    
+    /* High Contrast Mode */
+    body.high-contrast-mode {
+      background: #000000 !important;
+    }
+    
+    body.high-contrast-mode .gradient-bg {
+      background: #000000 !important;
+    }
+    
+    body.high-contrast-mode .gradient-bg::before,
+    body.high-contrast-mode .gradient-bg::after {
+      display: none !important;
+    }
+    
+    body.high-contrast-mode .card-glass {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border: 4px solid #000000 !important;
+    }
+    
+    body.high-contrast-mode .card-glass * {
+      color: #000000 !important;
+    }
+    
+    body.high-contrast-mode .card-glass h1,
+    body.high-contrast-mode .card-glass h2,
+    body.high-contrast-mode .card-glass h3 {
+      color: #000000 !important;
+    }
+    
+    body.high-contrast-mode .category-card {
+      background: #ffffff !important;
+      border: 4px solid #000000 !important;
+      color: #000000 !important;
+    }
+    
+    body.high-contrast-mode .category-card * {
+      color: #000000 !important;
+    }
+    
+    body.high-contrast-mode button {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 3px solid #ffffff !important;
+      font-weight: bold !important;
+    }
+    
+    body.high-contrast-mode button:hover {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border: 3px solid #000000 !important;
+    }
+    
+    body.high-contrast-mode .exercise-btn {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border: 3px solid #ffffff !important;
+    }
+    
+    body.high-contrast-mode input {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border: 3px solid #000000 !important;
+    }
+    
+    body.high-contrast-mode input::placeholder {
+      color: #666666 !important;
+    }
+    
+    body.high-contrast-mode .bg-gradient-to-r {
+      background: #ffffff !important;
+      border: 3px solid #000000 !important;
+    }
+    
+    body.high-contrast-mode .text-purple-600,
+    body.high-contrast-mode .text-purple-700 {
+      color: #000000 !important;
+    }
+    
+    body.high-contrast-mode .step-indicator {
+      background: #ffffff !important;
+      border: 3px solid #000000 !important;
+      color: #000000 !important;
+    }
+    
+    body.high-contrast-mode .step-indicator.step-active {
+      background: #000000 !important;
+      color: #ffffff !important;
+    }
+    
+    .accessibility-controls {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: white;
+      border: 2px solid #333;
+      border-radius: 12px;
+      padding: 10px;
+      z-index: 9999;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .accessibility-button {
+      padding: 8px 12px;
+      margin: 4px 0;
+      border: 2px solid #333;
+      background: white;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 12px;
+      display: block;
+      width: 140px;
+      text-align: center;
+    }
+    
+    .accessibility-button.active {
+      background: #333;
+      color: white;
+    }
+    
+    body.vision-aid-mode .accessibility-controls {
+      background: #ffff00 !important;
+      border: 3px solid #000 !important;
+    }
+    
+    body.vision-aid-mode .accessibility-button {
+      background: #ffff00 !important;
+      color: #000 !important;
+      border: 3px solid #000 !important;
+      font-size: 14px !important;
+    }
+    
+    body.vision-aid-mode .accessibility-button.active {
+      background: #000 !important;
+      color: #ffff00 !important;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .gradient-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(240, 147, 251, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(245, 87, 108, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    
+    .gradient-bg::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="30" r="1.5" fill="rgba(102,126,234,0.15)"/><circle cx="70" cy="60" r="1" fill="rgba(240,147,251,0.1)"/><line x1="0" y1="50" x2="100" y2="50" stroke="rgba(255,255,255,0.02)" stroke-width="0.5"/><line x1="50" y1="0" x2="50" y2="100" stroke="rgba(255,255,255,0.02)" stroke-width="0.5"/></svg>');
+      opacity: 0.3;
+      pointer-events: none;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .card-glass {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+    }
+    
+    .category-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .category-card:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+    
+    .question-card {
+      animation: slideIn 0.4s ease-out;
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes bounce-subtle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    
+    .bounce-icon {
+      animation: bounce-subtle 2s infinite;
+    }
+    
+    .progress-bar {
+      transition: width 0.5s ease-out;
+    }
+    
+    .irritant-tag {
+      animation: popIn 0.3s ease-out;
+    }
+    
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    .step-indicator {
+      transition: all 0.3s ease;
+    }
+    
+    .step-active {
+      background: #667eea;
+      color: white;
+      transform: scale(1.1);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-secondary {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg overflow-auto">
+  <!-- Accessibility Controls -->
+  <div class="accessibility-controls">
+   <button class="accessibility-button" id="high-contrast-btn" onclick="toggleHighContrast()" title="Mode contraste élevé"> 🎨 Contraste </button>
+  </div>
+  <div id="app" class="min-h-full p-4 md:p-6">
+   <!-- Header -->
+   <header class="text-center mb-6">
+    <div class="inline-flex items-center gap-3 bg-white/20 backdrop-blur-sm rounded-full px-6 py-3">
+     <span class="text-4xl bounce-icon">🔍</span>
+     <h1 id="main-title" class="text-2xl md:text-3xl font-extrabold text-white drop-shadow-lg">Recherche d'Irritants</h1>
+    </div>
+   </header><!-- Progress Steps -->
+   <div class="flex justify-center gap-2 mb-6">
+    <div id="step-1" class="step-indicator w-10 h-10 rounded-full flex items-center justify-center font-bold bg-white/30 text-white cursor-pointer" onclick="goToStep(1)">
+     1
+    </div>
+    <div class="w-8 h-1 bg-white/30 self-center rounded"></div>
+    <div id="step-2" class="step-indicator w-10 h-10 rounded-full flex items-center justify-center font-bold bg-white/30 text-white cursor-pointer" onclick="goToStep(2)">
+     2
+    </div>
+    <div class="w-8 h-1 bg-white/30 self-center rounded"></div>
+    <div id="step-3" class="step-indicator w-10 h-10 rounded-full flex items-center justify-center font-bold bg-white/30 text-white cursor-pointer" onclick="goToStep(3)">
+     3
+    </div>
+    <div class="w-8 h-1 bg-white/30 self-center rounded"></div>
+    <div id="step-4" class="step-indicator w-10 h-10 rounded-full flex items-center justify-center font-bold bg-white/30 text-white cursor-pointer" onclick="goToStep(4)">
+     4
+    </div>
+   </div><!-- Main Container -->
+   <main class="max-w-4xl mx-auto">
+    <!-- Step 1: Introduction -->
+    <section id="intro-section" class="card-glass rounded-3xl p-6 md:p-8 shadow-2xl">
+     <div class="text-center mb-6">
+      <span class="text-6xl mb-4 block">🏃‍♂️</span>
+      <h2 class="text-2xl font-bold text-gray-800 mb-3">Bienvenue !</h2>
+      <p id="intro-description" class="text-gray-600 text-lg">Trouve ce qui ne va pas quand tu fais un exercice physique. Un <strong class="text-purple-600">irritant</strong>, c'est quelque chose qui gêne, frustre ou pose problème.</p>
+     </div>
+     <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-5 mb-6">
+      <h3 class="font-bold text-purple-700 mb-3 flex items-center gap-2"><span>💡</span> Comment ça marche ?</h3>
+      <ol class="space-y-2 text-gray-700">
+       <li class="flex items-start gap-2"><span class="bg-purple-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold shrink-0">1</span> <span>Choisis ton exercice physique</span></li>
+       <li class="flex items-start gap-2"><span class="bg-purple-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold shrink-0">2</span> <span>Explore les 6 catégories d'irritants</span></li>
+       <li class="flex items-start gap-2"><span class="bg-purple-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold shrink-0">3</span> <span>Réponds aux questions pour chaque catégorie</span></li>
+       <li class="flex items-start gap-2"><span class="bg-purple-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold shrink-0">4</span> <span>Vois tes résultats et choisis l'irritant à résoudre !</span></li>
+      </ol>
+     </div><button onclick="goToStep(2)" class="btn-primary w-full py-4 rounded-xl text-white font-bold text-lg shadow-lg"> C'est parti ! 🚀 </button>
+    </section><!-- Step 2: Choose Exercise -->
+    <section id="exercise-section" class="card-glass rounded-3xl p-6 md:p-8 shadow-2xl hidden">
+     <div class="text-center mb-6">
+      <span class="text-5xl mb-3 block">🎯</span>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Quel exercice analyses-tu ?</h2>
+      <p class="text-gray-600">Choisis un exercice ou écris le tien</p>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+      <button onclick="selectExercise('Pompes')" class="exercise-btn bg-gradient-to-br from-red-400 to-red-500 text-white p-4 rounded-xl font-semibold hover:scale-105 transition-transform"> <span class="text-2xl block mb-1">💪</span> Pompes </button> <button onclick="selectExercise('Squats')" class="exercise-btn bg-gradient-to-br from-orange-400 to-orange-500 text-white p-4 rounded-xl font-semibold hover:scale-105 transition-transform"> <span class="text-2xl block mb-1">🦵</span> Squats </button> <button onclick="selectExercise('Abdos')" class="exercise-btn bg-gradient-to-br from-yellow-400 to-yellow-500 text-white p-4 rounded-xl font-semibold hover:scale-105 transition-transform"> <span class="text-2xl block mb-1">🏋️</span> Abdos </button> <button onclick="selectExercise('Course')" class="exercise-btn bg-gradient-to-br from-green-400 to-green-500 text-white p-4 rounded-xl font-semibold hover:scale-105 transition-transform"> <span class="text-2xl block mb-1">🏃</span> Course </button> <button onclick="selectExercise('Étirements')" class="exercise-btn bg-gradient-to-br from-blue-400 to-blue-500 text-white p-4 rounded-xl font-semibold hover:scale-105 transition-transform"> <span class="text-2xl block mb-1">🧘</span> Étirements </button> <button onclick="selectExercise('Planche')" class="exercise-btn bg-gradient-to-br from-purple-400 to-purple-500 text-white p-4 rounded-xl font-semibold hover:scale-105 transition-transform"> <span class="text-2xl block mb-1">🧱</span> Planche </button>
+     </div>
+     <div class="relative mb-6">
+      <input type="text" id="custom-exercise" placeholder="Ou écris ton propre exercice..." class="w-full p-4 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none text-lg" onkeypress="if(event.key === 'Enter') selectCustomExercise()"> <button onclick="selectCustomExercise()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-purple-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-purple-600"> OK </button>
+     </div>
+     <div id="selected-exercise" class="hidden bg-gradient-to-r from-purple-100 to-pink-100 rounded-xl p-4 mb-6 text-center">
+      <p class="text-gray-600">Exercice sélectionné :</p>
+      <p id="exercise-name" class="text-2xl font-bold text-purple-700"></p>
+     </div>
+     <div class="flex gap-3">
+      <button onclick="goToStep(1)" class="flex-1 py-3 rounded-xl border-2 border-purple-300 text-purple-600 font-bold hover:bg-purple-50"> ← Retour </button> <button id="start-investigation" onclick="goToStep(3)" class="flex-1 btn-primary py-3 rounded-xl text-white font-bold opacity-50 cursor-not-allowed" disabled> Commencer la recherche 🔍 </button>
+     </div>
+    </section><!-- Step 3: Categories Investigation -->
+    <section id="investigation-section" class="hidden">
+     <!-- Category Selection -->
+     <div id="category-selection" class="card-glass rounded-3xl p-6 md:p-8 shadow-2xl">
+      <div class="text-center mb-6">
+       <p class="text-purple-600 font-semibold mb-1">Tu analyses :</p>
+       <h2 id="investigating-exercise" class="text-2xl font-bold text-gray-800 mb-2">Pompes</h2>
+       <p class="text-gray-600">Explore les 6 catégories</p>
+      </div><!-- Progress -->
+      <div class="bg-gray-100 rounded-full h-4 mb-6 overflow-hidden">
+       <div id="global-progress" class="progress-bar bg-gradient-to-r from-purple-500 to-pink-500 h-full rounded-full" style="width: 0%"></div>
+      </div>
+      <p id="progress-text" class="text-center text-gray-600 mb-6">0 / 6 catégories explorées</p><!-- Categories Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+       <div id="cat-confort" onclick="openCategory('confort')" class="category-card cursor-pointer bg-gradient-to-br from-red-50 to-red-100 border-2 border-red-200 rounded-2xl p-5 hover:border-red-400">
+        <div class="flex items-center gap-3 mb-2">
+         <span class="text-3xl">😣</span>
+         <h3 class="text-xl font-bold text-red-700">Confort</h3><span id="check-confort" class="hidden ml-auto text-2xl">✅</span>
+        </div>
+        <p class="text-red-600 text-sm">Douleurs, inconfort, positions difficiles</p>
+       </div>
+       <div id="cat-motivation" onclick="openCategory('motivation')" class="category-card cursor-pointer bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-orange-200 rounded-2xl p-5 hover:border-orange-400">
+        <div class="flex items-center gap-3 mb-2">
+         <span class="text-3xl">😴</span>
+         <h3 class="text-xl font-bold text-orange-700">Motivation</h3><span id="check-motivation" class="hidden ml-auto text-2xl">✅</span>
+        </div>
+        <p class="text-orange-600 text-sm">Ennui, répétition, manque d'envie</p>
+       </div>
+       <div id="cat-accessibilite" onclick="openCategory('accessibilite')" class="category-card cursor-pointer bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200 rounded-2xl p-5 hover:border-yellow-400">
+        <div class="flex items-center gap-3 mb-2">
+         <span class="text-3xl">🚧</span>
+         <h3 class="text-xl font-bold text-yellow-700">Accessibilité</h3><span id="check-accessibilite" class="hidden ml-auto text-2xl">✅</span>
+        </div>
+        <p class="text-yellow-600 text-sm">Difficulté, matériel nécessaire, niveau requis</p>
+       </div>
+       <div id="cat-efficacite" onclick="openCategory('efficacite')" class="category-card cursor-pointer bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-200 rounded-2xl p-5 hover:border-green-400">
+        <div class="flex items-center gap-3 mb-2">
+         <span class="text-3xl">📊</span>
+         <h3 class="text-xl font-bold text-green-700">Efficacité</h3><span id="check-efficacite" class="hidden ml-auto text-2xl">✅</span>
+        </div>
+        <p class="text-green-600 text-sm">Résultats, progrès, savoir si on fait bien</p>
+       </div>
+       <div id="cat-environnement" onclick="openCategory('environnement')" class="category-card cursor-pointer bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-200 rounded-2xl p-5 hover:border-blue-400">
+        <div class="flex items-center gap-3 mb-2">
+         <span class="text-3xl">🏠</span>
+         <h3 class="text-xl font-bold text-blue-700">Environnement</h3><span id="check-environnement" class="hidden ml-auto text-2xl">✅</span>
+        </div>
+        <p class="text-blue-600 text-sm">Espace, bruit, sécurité, lieu adapté</p>
+       </div>
+       <div id="cat-encadrement" onclick="openCategory('encadrement')" class="category-card cursor-pointer bg-gradient-to-br from-purple-50 to-purple-100 border-2 border-purple-200 rounded-2xl p-5 hover:border-purple-400">
+        <div class="flex items-center gap-3 mb-2">
+         <span class="text-3xl">👨‍🏫</span>
+         <h3 class="text-xl font-bold text-purple-700">Encadrement</h3><span id="check-encadrement" class="hidden ml-auto text-2xl">✅</span>
+        </div>
+        <p class="text-purple-600 text-sm">Conseils, corrections, feedback</p>
+       </div>
+      </div><!-- Found Irritants Preview -->
+      <div id="irritants-preview" class="hidden bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-4 mb-6">
+       <h4 class="font-bold text-purple-700 mb-2 flex items-center gap-2"><span>🎯</span> Irritants trouvés :</h4>
+       <div id="irritants-tags" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="flex gap-3">
+       <button onclick="goToStep(2)" class="flex-1 py-3 rounded-xl border-2 border-purple-300 text-purple-600 font-bold hover:bg-purple-50"> ← Changer d'exercice </button> <button id="see-results" onclick="goToStep(4)" class="flex-1 btn-secondary py-3 rounded-xl text-white font-bold opacity-50 cursor-not-allowed" disabled> Voir mes résultats 📋 </button>
+      </div>
+     </div><!-- Category Questions Modal -->
+     <div id="category-modal" class="hidden card-glass rounded-3xl p-6 md:p-8 shadow-2xl">
+      <div id="modal-header" class="text-center mb-6">
+       <span id="modal-icon" class="text-5xl mb-3 block">😣</span>
+       <h2 id="modal-title" class="text-2xl font-bold text-gray-800 mb-2">Confort</h2>
+       <p id="modal-description" class="text-gray-600">Réponds aux questions pour trouver des irritants</p>
+      </div><!-- Question Progress -->
+      <div class="flex justify-center gap-2 mb-6" id="question-dots"></div><!-- Question Card -->
+      <div id="question-container" class="question-card bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 mb-6">
+       <p id="question-number" class="text-purple-600 font-semibold mb-2">Question 1/3</p>
+       <p id="question-text" class="text-xl font-bold text-gray-800 mb-6">Est-ce que l'exercice te fait mal quelque part ?</p>
+       <div class="space-y-3">
+        <button onclick="answerQuestion('yes')" class="w-full py-4 rounded-xl bg-red-100 border-2 border-red-300 text-red-700 font-bold hover:bg-red-200 transition-colors flex items-center justify-center gap-2"> <span>😓</span> Oui, c'est un problème </button> <button onclick="answerQuestion('sometimes')" class="w-full py-4 rounded-xl bg-yellow-100 border-2 border-yellow-300 text-yellow-700 font-bold hover:bg-yellow-200 transition-colors flex items-center justify-center gap-2"> <span>🤔</span> Parfois / Un peu </button> <button onclick="answerQuestion('no')" class="w-full py-4 rounded-xl bg-green-100 border-2 border-green-300 text-green-700 font-bold hover:bg-green-200 transition-colors flex items-center justify-center gap-2"> <span>😊</span> Non, ça va </button>
+       </div>
+      </div><button onclick="closeCategory()" class="w-full py-3 rounded-xl border-2 border-gray-300 text-gray-600 font-bold hover:bg-gray-50"> ← Revenir aux catégories </button>
+     </div>
+    </section><!-- Step 4: Results -->
+    <section id="results-section" class="card-glass rounded-3xl p-6 md:p-8 shadow-2xl hidden">
+     <div class="text-center mb-6">
+      <span class="text-6xl mb-4 block">🎉</span>
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">Bravo !</h2>
+      <p class="text-gray-600">Voici tous les irritants que tu as trouvés pour</p>
+      <p id="result-exercise" class="text-xl font-bold text-purple-700"></p>
+     </div><!-- Results by Category -->
+     <div id="results-by-category" class="space-y-4 mb-6"></div><!-- No Irritants Message -->
+     <div id="no-irritants" class="hidden text-center py-8">
+      <span class="text-5xl block mb-4">🌟</span>
+      <p class="text-xl font-bold text-gray-700 mb-2">Aucun irritant majeur trouvé !</p>
+      <p class="text-gray-600">Ton exercice semble bien te convenir. Tu peux réexplorer les catégories pour chercher des améliorations possibles.</p>
+     </div><!-- Choose Priority -->
+     <div id="priority-section" class="hidden bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-6 mb-6">
+      <h3 class="font-bold text-purple-700 mb-3 flex items-center gap-2"><span>⭐</span> Choisis l'irritant prioritaire à résoudre :</h3>
+      <div id="priority-choices" class="space-y-2"></div>
+     </div><!-- Selected Priority -->
+     <div id="selected-priority" class="hidden bg-gradient-to-r from-green-100 to-emerald-100 rounded-2xl p-6 mb-6">
+      <h3 class="font-bold text-green-700 mb-2 flex items-center gap-2"><span>🎯</span> Ton défi à résoudre :</h3>
+      <p id="priority-text" class="text-xl font-bold text-green-800"></p>
+      <p class="text-green-600 mt-2 text-sm">Tu peux maintenant réfléchir à des solutions pour cet irritant !</p>
+     </div>
+     <div class="flex gap-3">
+      <button onclick="goToStep(3)" class="flex-1 py-3 rounded-xl border-2 border-purple-300 text-purple-600 font-bold hover:bg-purple-50"> ← Continuer la recherche </button> <button onclick="resetAll()" class="flex-1 btn-primary py-3 rounded-xl text-white font-bold"> Nouvelle recherche 🔄 </button>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      app_title: 'Recherche d\'Irritants',
+      intro_text: 'Trouve ce qui ne va pas quand tu fais un exercice physique.',
+      primary_color: '#667eea',
+      secondary_color: '#f093fb',
+      background_color: '#764ba2',
+      text_color: '#1f2937',
+      accent_color: '#f5576c'
+    };
+
+    // Categories data with questions
+    const categoriesData = {
+      confort: {
+        icon: '😣',
+        title: 'Confort',
+        color: 'red',
+        description: 'Douleurs et inconfort physique',
+        questions: [
+          { text: "Est-ce que l'exercice te fait mal quelque part (dos, genoux, poignets) ?", irritant: "Douleurs physiques pendant l'exercice" },
+          { text: "Est-ce inconfortable de le faire sur le sol ou sans tapis ?", irritant: "Surface inconfortable ou manque de matériel de confort" },
+          { text: "Est-ce que certaines positions sont difficiles à tenir ?", irritant: "Positions difficiles ou inconfortables" }
+        ]
+      },
+      motivation: {
+        icon: '😴',
+        title: 'Motivation',
+        color: 'orange',
+        description: 'Ennui et manque d\'envie',
+        questions: [
+          { text: "Est-ce que tu trouves cet exercice ennuyeux ou répétitif ?", irritant: "Exercice ennuyeux et répétitif" },
+          { text: "Est-ce difficile de rester concentré pendant l'exercice ?", irritant: "Difficulté à maintenir la concentration" },
+          { text: "Est-ce que tu as du mal à trouver la motivation pour le faire ?", irritant: "Manque de motivation pour commencer" }
+        ]
+      },
+      accessibilite: {
+        icon: '🚧',
+        title: 'Accessibilité',
+        color: 'yellow',
+        description: 'Difficulté et matériel requis',
+        questions: [
+          { text: "Est-ce que l'exercice est trop difficile pour certaines personnes (force, souplesse) ?", irritant: "Niveau de difficulté trop élevé" },
+          { text: "Est-ce qu'il faut du matériel spécial que tu n'as pas toujours ?", irritant: "Besoin de matériel spécifique" },
+          { text: "Est-ce que l'exercice demande trop d'équilibre ou de coordination ?", irritant: "Exigences élevées en équilibre/coordination" }
+        ]
+      },
+      efficacite: {
+        icon: '📊',
+        title: 'Efficacité',
+        color: 'green',
+        description: 'Résultats et progression',
+        questions: [
+          { text: "Est-ce difficile de savoir si tu fais le mouvement correctement ?", irritant: "Difficulté à vérifier la bonne exécution" },
+          { text: "Est-ce que tu as du mal à voir tes progrès ?", irritant: "Progression difficile à mesurer" },
+          { text: "Est-ce que tu ne sais pas combien de répétitions faire ?", irritant: "Objectifs flous ou mal définis" }
+        ]
+      },
+      environnement: {
+        icon: '🏠',
+        title: 'Environnement',
+        color: 'blue',
+        description: 'Lieu et conditions',
+        questions: [
+          { text: "Est-ce compliqué de trouver assez d'espace pour faire l'exercice ?", irritant: "Manque d'espace adapté" },
+          { text: "Est-ce que le bruit ou les distractions te gênent ?", irritant: "Environnement bruyant ou distrayant" },
+          { text: "Est-ce que tu te sens en sécurité quand tu fais l'exercice ?", irritant: "Préoccupations de sécurité" }
+        ]
+      },
+      encadrement: {
+        icon: '👨‍🏫',
+        title: 'Encadrement',
+        color: 'purple',
+        description: 'Conseils et accompagnement',
+        questions: [
+          { text: "Est-ce que tu manques d'explications sur comment faire le mouvement ?", irritant: "Manque d'instructions claires" },
+          { text: "Est-ce que tu aimerais avoir quelqu'un pour te corriger ?", irritant: "Absence de feedback ou correction" },
+          { text: "Est-ce difficile de savoir si tu progresses bien tout seul ?", irritant: "Manque de suivi personnalisé" }
+        ]
+      }
+    };
+
+    // Application state
+    let state = {
+      currentStep: 1,
+      selectedExercise: '',
+      currentCategory: null,
+      currentQuestion: 0,
+      completedCategories: [],
+      irritants: {},
+      selectedPriority: null
+    };
+
+    // Initialize SDK
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        const title = config.app_title || defaultConfig.app_title;
+        const intro = config.intro_text || defaultConfig.intro_text;
+        
+        document.getElementById('main-title').textContent = title;
+        document.getElementById('intro-description').innerHTML = intro + ' Un <strong class="text-purple-600">irritant</strong>, c\'est quelque chose qui gêne, frustre ou pose problème.';
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['app_title', config.app_title || defaultConfig.app_title],
+        ['intro_text', config.intro_text || defaultConfig.intro_text]
+      ])
+    });
+
+    // Navigation functions
+    function goToStep(step) {
+      // Validation before navigation
+      if (step === 3 && !state.selectedExercise) return;
+      if (step === 4 && state.completedCategories.length === 0) return;
+      
+      state.currentStep = step;
+      updateStepIndicators();
+      showSection(step);
+    }
+
+    function updateStepIndicators() {
+      for (let i = 1; i <= 4; i++) {
+        const stepEl = document.getElementById(`step-${i}`);
+        stepEl.classList.remove('step-active');
+        if (i === state.currentStep) {
+          stepEl.classList.add('step-active');
+        } else if (i < state.currentStep || (i === 3 && state.selectedExercise) || (i === 4 && state.completedCategories.length > 0)) {
+          stepEl.classList.add('bg-white/60');
+        }
+      }
+    }
+
+    function showSection(step) {
+      document.getElementById('intro-section').classList.add('hidden');
+      document.getElementById('exercise-section').classList.add('hidden');
+      document.getElementById('investigation-section').classList.add('hidden');
+      document.getElementById('results-section').classList.add('hidden');
+      document.getElementById('category-modal').classList.add('hidden');
+      document.getElementById('category-selection').classList.remove('hidden');
+      
+      switch(step) {
+        case 1:
+          document.getElementById('intro-section').classList.remove('hidden');
+          break;
+        case 2:
+          document.getElementById('exercise-section').classList.remove('hidden');
+          break;
+        case 3:
+          document.getElementById('investigation-section').classList.remove('hidden');
+          document.getElementById('investigating-exercise').textContent = state.selectedExercise;
+          updateProgress();
+          updateIrritantsPreview();
+          break;
+        case 4:
+          document.getElementById('results-section').classList.remove('hidden');
+          showResults();
+          break;
+      }
+    }
+
+    // Exercise selection
+    function selectExercise(exercise) {
+      state.selectedExercise = exercise;
+      document.getElementById('exercise-name').textContent = exercise;
+      document.getElementById('selected-exercise').classList.remove('hidden');
+      document.getElementById('custom-exercise').value = '';
+      
+      const startBtn = document.getElementById('start-investigation');
+      startBtn.disabled = false;
+      startBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      
+      // Highlight selected button
+      document.querySelectorAll('.exercise-btn').forEach(btn => {
+        btn.classList.remove('ring-4', 'ring-white');
+      });
+      event.currentTarget.classList.add('ring-4', 'ring-white');
+    }
+
+    function selectCustomExercise() {
+      const input = document.getElementById('custom-exercise');
+      if (input.value.trim()) {
+        state.selectedExercise = input.value.trim();
+        document.getElementById('exercise-name').textContent = state.selectedExercise;
+        document.getElementById('selected-exercise').classList.remove('hidden');
+        
+        const startBtn = document.getElementById('start-investigation');
+        startBtn.disabled = false;
+        startBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        
+        document.querySelectorAll('.exercise-btn').forEach(btn => {
+          btn.classList.remove('ring-4', 'ring-white');
+        });
+      }
+    }
+
+    // Category handling
+    function openCategory(categoryId) {
+      state.currentCategory = categoryId;
+      state.currentQuestion = 0;
+      
+      const category = categoriesData[categoryId];
+      
+      document.getElementById('category-selection').classList.add('hidden');
+      document.getElementById('category-modal').classList.remove('hidden');
+      
+      document.getElementById('modal-icon').textContent = category.icon;
+      document.getElementById('modal-title').textContent = category.title;
+      document.getElementById('modal-description').textContent = category.description;
+      
+      // Create question dots
+      const dotsContainer = document.getElementById('question-dots');
+      dotsContainer.innerHTML = category.questions.map((_, i) => 
+        `<div class="w-3 h-3 rounded-full ${i === 0 ? 'bg-purple-500' : 'bg-gray-300'}" id="dot-${i}"></div>`
+      ).join('');
+      
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const category = categoriesData[state.currentCategory];
+      const question = category.questions[state.currentQuestion];
+      
+      document.getElementById('question-number').textContent = `Question ${state.currentQuestion + 1}/${category.questions.length}`;
+      document.getElementById('question-text').textContent = question.text;
+      
+      // Update dots
+      category.questions.forEach((_, i) => {
+        const dot = document.getElementById(`dot-${i}`);
+        dot.className = `w-3 h-3 rounded-full ${i === state.currentQuestion ? 'bg-purple-500' : i < state.currentQuestion ? 'bg-green-500' : 'bg-gray-300'}`;
+      });
+      
+      // Animate question card
+      const container = document.getElementById('question-container');
+      container.style.animation = 'none';
+      container.offsetHeight;
+      container.style.animation = 'slideIn 0.4s ease-out';
+    }
+
+    function answerQuestion(answer) {
+      const category = categoriesData[state.currentCategory];
+      const question = category.questions[state.currentQuestion];
+      
+      // Record irritant if problematic answer
+      if (answer === 'yes' || answer === 'sometimes') {
+        if (!state.irritants[state.currentCategory]) {
+          state.irritants[state.currentCategory] = [];
+        }
+        const severity = answer === 'yes' ? 'high' : 'medium';
+        state.irritants[state.currentCategory].push({
+          text: question.irritant,
+          severity
+        });
+      }
+      
+      // Next question or finish category
+      state.currentQuestion++;
+      
+      if (state.currentQuestion >= category.questions.length) {
+        finishCategory();
+      } else {
+        showQuestion();
+      }
+    }
+
+    function finishCategory() {
+      if (!state.completedCategories.includes(state.currentCategory)) {
+        state.completedCategories.push(state.currentCategory);
+      }
+      
+      // Show checkmark
+      document.getElementById(`check-${state.currentCategory}`).classList.remove('hidden');
+      
+      closeCategory();
+    }
+
+    function closeCategory() {
+      state.currentCategory = null;
+      document.getElementById('category-modal').classList.add('hidden');
+      document.getElementById('category-selection').classList.remove('hidden');
+      updateProgress();
+      updateIrritantsPreview();
+    }
+
+    function updateProgress() {
+      const progress = (state.completedCategories.length / 6) * 100;
+      document.getElementById('global-progress').style.width = `${progress}%`;
+      document.getElementById('progress-text').textContent = `${state.completedCategories.length} / 6 catégories explorées`;
+      
+      // Enable results button if at least one category completed
+      const resultsBtn = document.getElementById('see-results');
+      if (state.completedCategories.length > 0) {
+        resultsBtn.disabled = false;
+        resultsBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    function updateIrritantsPreview() {
+      const allIrritants = Object.values(state.irritants).flat();
+      const preview = document.getElementById('irritants-preview');
+      const tagsContainer = document.getElementById('irritants-tags');
+      
+      if (allIrritants.length > 0) {
+        preview.classList.remove('hidden');
+        tagsContainer.innerHTML = allIrritants.map(i => 
+          `<span class="irritant-tag inline-block px-3 py-1 rounded-full text-sm font-semibold ${i.severity === 'high' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700'}">${i.text}</span>`
+        ).join('');
+      } else {
+        preview.classList.add('hidden');
+      }
+    }
+
+    // Results
+    function showResults() {
+      document.getElementById('result-exercise').textContent = state.selectedExercise;
+      
+      const resultsContainer = document.getElementById('results-by-category');
+      const allIrritants = [];
+      
+      let html = '';
+      
+      for (const catId of state.completedCategories) {
+        const category = categoriesData[catId];
+        const catIrritants = state.irritants[catId] || [];
+        
+        html += `
+          <div class="bg-${category.color}-50 border border-${category.color}-200 rounded-xl p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-2xl">${category.icon}</span>
+              <h4 class="font-bold text-${category.color}-700">${category.title}</h4>
+              <span class="ml-auto text-sm font-semibold ${catIrritants.length > 0 ? 'text-red-600' : 'text-green-600'}">
+                ${catIrritants.length > 0 ? catIrritants.length + ' irritant(s)' : 'RAS ✓'}
+              </span>
+            </div>
+            ${catIrritants.length > 0 ? `
+              <ul class="space-y-1">
+                ${catIrritants.map(i => {
+                  allIrritants.push(i);
+                  return `<li class="flex items-center gap-2 text-gray-700">
+                    <span class="${i.severity === 'high' ? 'text-red-500' : 'text-yellow-500'}">●</span>
+                    ${i.text}
+                  </li>`;
+                }).join('')}
+              </ul>
+            ` : ''}
+          </div>
+        `;
+      }
+      
+      resultsContainer.innerHTML = html;
+      
+      // Show priority selection or no irritants message
+      if (allIrritants.length > 0) {
+        document.getElementById('no-irritants').classList.add('hidden');
+        document.getElementById('priority-section').classList.remove('hidden');
+        
+        const priorityChoices = document.getElementById('priority-choices');
+        priorityChoices.innerHTML = allIrritants.map((i, idx) => `
+          <button onclick="selectPriority(${idx}, '${i.text.replace(/'/g, "\\'")}')" 
+                  class="w-full text-left p-3 rounded-lg border-2 border-purple-200 hover:border-purple-400 hover:bg-purple-50 transition-colors flex items-center gap-2">
+            <span class="${i.severity === 'high' ? 'text-red-500' : 'text-yellow-500'}">●</span>
+            <span class="font-medium text-gray-800">${i.text}</span>
+          </button>
+        `).join('');
+      } else {
+        document.getElementById('no-irritants').classList.remove('hidden');
+        document.getElementById('priority-section').classList.add('hidden');
+      }
+      
+      if (state.selectedPriority) {
+        showSelectedPriority();
+      } else {
+        document.getElementById('selected-priority').classList.add('hidden');
+      }
+    }
+
+    function selectPriority(idx, text) {
+      state.selectedPriority = text;
+      document.getElementById('priority-section').classList.add('hidden');
+      showSelectedPriority();
+    }
+
+    function showSelectedPriority() {
+      document.getElementById('selected-priority').classList.remove('hidden');
+      document.getElementById('priority-text').textContent = state.selectedPriority;
+    }
+
+    // Reset
+    function resetAll() {
+      state = {
+        currentStep: 1,
+        selectedExercise: '',
+        currentCategory: null,
+        currentQuestion: 0,
+        completedCategories: [],
+        irritants: {},
+        selectedPriority: null
+      };
+      
+      // Reset UI
+      document.getElementById('selected-exercise').classList.add('hidden');
+      document.getElementById('start-investigation').disabled = true;
+      document.getElementById('start-investigation').classList.add('opacity-50', 'cursor-not-allowed');
+      document.getElementById('see-results').disabled = true;
+      document.getElementById('see-results').classList.add('opacity-50', 'cursor-not-allowed');
+      document.getElementById('custom-exercise').value = '';
+      document.getElementById('irritants-preview').classList.add('hidden');
+      document.getElementById('selected-priority').classList.add('hidden');
+      
+      // Reset checkmarks
+      Object.keys(categoriesData).forEach(catId => {
+        document.getElementById(`check-${catId}`).classList.add('hidden');
+      });
+      
+      // Reset step indicators
+      document.querySelectorAll('.step-indicator').forEach(el => {
+        el.classList.remove('step-active', 'bg-white/60');
+        el.classList.add('bg-white/30');
+      });
+      
+      goToStep(1);
+    }
+
+    // Initialize
+    updateStepIndicators();
+  </script>
+  <script>
+    // Accessibility functions
+    function toggleHighContrast() {
+      document.body.classList.toggle('high-contrast-mode');
+      const btn = document.getElementById('high-contrast-btn');
+      btn.classList.toggle('active');
+      localStorage.setItem('high-contrast-mode', document.body.classList.contains('high-contrast-mode'));
+    }
+
+    // Load accessibility preferences
+    window.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('high-contrast-mode') === 'true') {
+        document.body.classList.add('high-contrast-mode');
+        document.getElementById('high-contrast-btn').classList.add('active');
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d7aeda7e5927847',t:'MTc3MjczMjY2My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
